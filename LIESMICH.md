@@ -14,7 +14,8 @@ css/stil.css                  Aussehen und Bewegung
 js/bewegung.js                was sich beim Scrollen und mit der Maus bewegt
 schriften/, bilder/
 .nojekyll                     sagt GitHub, dass es die Dateien so lassen soll
-robots.txt                    hält Suchmaschinen fern, solange nur die Testadresse läuft
+robots.txt, sitemap.xml        für Suchmaschinen
+CNAME                         die Domain, unter der GitHub die Seite zeigt
 ```
 
 Lokal ansehen:
@@ -67,8 +68,9 @@ Darum nur den Inhalt dieses Ordners `webseite` hochladen, nie den ganzen Ordner
 GitHub verkauft keine Domains. Die Domain liegt bei einem Domainanbieter,
 GitHub zeigt nur die Seite an.
 
-1. **Anbieter wählen.** Eine .de-Domain kostet bei günstigen Anbietern wie INWX
-   um 5 Euro im Jahr, bei Strato, IONOS oder OVH nach dem ersten Jahr 12 bis 16 Euro.
+1. **Anbieter wählen.** Stand 30.12.2026 kostet der Umzug einer .de-Domain bei INWX
+   4,65 € (Verlängerung danach 4,65 € im Jahr), bei netcup 5,04 € im Jahr. Bei Strato,
+   IONOS oder OVH sind es nach dem ersten Jahr 12 bis 16 Euro.
    Ein Webhosting-Paket braucht ihr nicht, nur die Domain mit DNS-Verwaltung.
    Inhaber und Rechnung vorher mit der Stadt klären.
 2. **Bei Wix den Code holen:** *Domains → Domain-Aktionen (⋯) → Von Wix
