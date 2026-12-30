@@ -123,13 +123,17 @@
     heute.setHours(0, 0, 0, 0);
     var tage = Math.round((termin - heute) / 86400000);
     var zahl = el.querySelector('b'), wort = el.querySelector('span');
-    if (tage < 0) { el.hidden = true; return; }
+    if (tage < 0) { var karte = el.closest('.termin'); (karte || el).hidden = true; return; }
     if (tage === 0) { zahl.textContent = 'Heute'; wort.textContent = ''; return; }
     zahl.setAttribute('data-zaehlen', tage);
     zahl.textContent = ruhig ? tage : '0';
     wort.textContent = tage === 1 ? 'Tag noch' : 'Tage noch';
     if (beobachter) beobachter.observe(zahl); else zahl.textContent = tage;
   });
+
+  // Sind alle Termine vorbei, den Hinweis zeigen, wo die nächsten zu finden sind
+  var leer = document.querySelector('.termin-leer');
+  if (leer && !document.querySelector('.termin:not([hidden])')) leer.hidden = false;
 
   // ── E-Mail-Adresse kopieren ──
   document.querySelectorAll('[data-kopieren]').forEach(function (knopf) {

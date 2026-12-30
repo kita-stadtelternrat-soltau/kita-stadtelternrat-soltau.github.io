@@ -15,6 +15,8 @@ js/bewegung.js                was sich beim Scrollen und mit der Maus bewegt
 schriften/, bilder/
 .nojekyll                     sagt GitHub, dass es die Dateien so lassen soll
 robots.txt, sitemap.xml        für Suchmaschinen
+termine.json                  eigene Termine (Vollversammlung), der Sozialausschuss kommt von allein
+.github/                      der tägliche Abgleich der Termine mit der Stadt
 CNAME                         die Domain, unter der GitHub die Seite zeigt
 ```
 
@@ -132,8 +134,17 @@ passende Stelle weiter. Die Liste steht oben in `404.html`.
   Startseite eine Karte, dort stehen immer die drei neuesten. Das lässt sich so umbauen,
   dass ein neuer Beitrag eine einfache Textdatei ist, die man direkt auf
   GitHub schreibt, auch vom Handy.
-- **Termine** stehen fest in `index.html` (Abschnitt `termine`). Der Zähler
-  „Tage noch“ rechnet selbst und verschwindet, wenn der Termin vorbei ist.
+- **Termine** („Als Nächstes“ auf der Startseite) pflegen sich selbst. Jeden
+  Morgen um etwa 5 Uhr schaut GitHub im Ratsinformationssystem der Stadt nach
+  dem nächsten Sozialausschuss (`.github/workflows/termine.yml`, Skript in
+  `.github/scripts/termine.py`) und schreibt den Abschnitt in `index.html` neu.
+  Eigene Termine wie die Vollversammlung kommen in `termine.json` unter
+  `"termine"`, so wie im Beispiel dort. Das geht auch direkt auf GitHub, danach
+  läuft der Abgleich sofort. Gezeigt werden alle kommenden eigenen Termine und
+  der nächste Sozialausschuss. Ist ein Termin vorbei, verschwindet er am Tag
+  danach von allein. Steht gar nichts an, erscheint ein Hinweis mit Link zur
+  Stadt. Klappt der Abgleich nicht, etwa weil die Stadt ihre Seite umbaut,
+  schickt GitHub eine Mail an das StER-Konto.
 - **Kita-Liste** (Abschnitt `kitas`): Telefon und E-Mail so, wie die Stadt sie
   auf soltau.de zeigt. Ändert sich etwas, in `bau/webseite-probe/kitas.py`
   eintragen und `python kitas.py` laufen lassen. Bei der Luther-Kita nennt die

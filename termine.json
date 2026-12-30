@@ -1,0 +1,11 @@
+{
+  "hinweis": "Eigene Termine wie die Vollversammlung hier eintragen. Den Sozialausschuss holt die Seite jeden Morgen selbst bei der Stadt. Vorbei ist vorbei: alte Einträge verschwinden von allein von der Seite.",
+  "beispiel": {
+    "datum": "2027-03-11",
+    "uhrzeit": "19:00",
+    "ort": "Alte Reithalle, Winsener Straße 34g",
+    "titel": "Vollversammlung",
+    "text": "Alle Elternvertretungen der Soltauer Kitas sind eingeladen. <a href=\"#kontakt\">Fragen vorab an uns.</a>"
+  },
+  "termine": []
+}

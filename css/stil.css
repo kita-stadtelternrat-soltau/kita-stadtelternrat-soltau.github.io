@@ -563,6 +563,9 @@ p, ul, ol, figure { margin: 0; }
 .kalender span { display: block; padding-bottom: 16px; font-weight: 700; color: var(--leise); }
 .termin h3 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
 .termin p { color: var(--leise); margin-top: 12px; max-width: 46ch; }
+.termin p.termin-wann { color: var(--tinte); font-weight: 700; max-width: 52ch; }
+.termin + .termin { margin-top: 20px; }
+.termin-leer { margin-top: 32px; max-width: 60ch; color: var(--leise); font-size: 1.1rem; }
 .countdown { text-align: center; }
 .countdown b { display: block; font: 800 clamp(3.4rem, 7vw, 5.4rem)/.9 var(--anzeige); letter-spacing: -.05em; color: var(--blau); font-variant-numeric: tabular-nums; }
 .countdown span { font-weight: 700; color: var(--leise); }

@@ -1,0 +1,36 @@
+name: Termine aktualisieren
+
+# Jeden Morgen den nächsten Sozialausschuss bei der Stadt nachsehen und den
+# Abschnitt „Als Nächstes“ auf der Startseite neu schreiben. Läuft auch, wenn
+# jemand termine.json ändert, und von Hand über „Run workflow“.
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - termine.json
+      - .github/scripts/termine.py
+      - .github/workflows/termine.yml
+
+permissions:
+  contents: write
+
+concurrency: termine
+
+jobs:
+  termine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/scripts/termine.py
+      - name: Hochladen, wenn sich etwas geändert hat
+        run: |
+          git add index.html .github/termine-geprueft.txt
+          if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Termine mit der Stadt abgeglichen"
+          git pull --rebase
+          git push
