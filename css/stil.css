@@ -206,6 +206,7 @@ p, ul, ol, figure { margin: 0; }
 }
 .knopf svg { width: 18px; height: 18px; transition: transform .35s var(--feder); }
 .knopf:hover svg { transform: translateX(4px); }
+.knopf:hover svg.symbol { transform: none; }
 .knopf:hover { border-color: var(--c); }
 .knopf-voll { background: var(--tinte); color: var(--papier); }
 .knopf-voll:hover { background: var(--rot); border-color: var(--rot); color: #fff; }
@@ -705,6 +706,10 @@ p, ul, ol, figure { margin: 0; }
 .kontakt-karte { padding: 26px 28px; border-radius: 24px; background: var(--karte); }
 .kontakt-karte small { display: block; font: 700 .78rem/1 var(--anzeige); letter-spacing: .18em; text-transform: uppercase; color: var(--leise); margin-bottom: 12px; }
 .kontakt-karte a, .kontakt-karte p { font-weight: 650; font-size: 1.1rem; line-height: 1.45; text-decoration: none; }
+.kontakt-karte a { display: block; }
+.kontakt-karte .whatsapp { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 1rem; color: var(--leise); transition: color .25s; }
+.kontakt-karte .whatsapp:hover { color: var(--tinte); }
+.kontakt-karte .whatsapp svg { width: 18px; height: 18px; flex: none; }
 .kopieren {
   margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer;
   padding: 12px 18px; border-radius: 999px; background: var(--karte); color: var(--tinte);
