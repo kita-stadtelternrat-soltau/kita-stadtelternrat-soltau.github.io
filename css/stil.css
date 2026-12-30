@@ -340,6 +340,101 @@ p, ul, ol, figure { margin: 0; }
   .kinder { left: 0; width: 130px; }
 }
 
+/* ── Hinweis auf die Kita-Anmeldung im Startbild (Texte je nach Datum: js/start.js) ── */
+.held-raster { grid-template-areas: "text karte" "text bild"; grid-template-rows: auto 1fr; row-gap: 26px; }
+.held-text { grid-area: text; }
+.held-bild { grid-area: bild; }
+.anmelde-karte {
+  grid-area: karte; justify-self: center; align-self: start; position: relative; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; width: min(100%, 350px); margin-top: 34px;
+  padding: 0 24px 22px; border-radius: var(--rund); background: var(--karte); box-shadow: var(--schatten);
+  color: var(--tinte); text-align: center; text-decoration: none; rotate: -2.5deg;
+  opacity: 0; translate: 0 26px; animation: ak-rein 1s var(--feder) 1.3s forwards;
+  transition: rotate .5s var(--feder), box-shadow .3s var(--weich);
+}
+.anmelde-karte[hidden] { display: none; }
+.anmelde-karte:hover { rotate: 0deg; box-shadow: 0 2px 4px rgba(36, 31, 46, .05), 0 30px 60px -20px rgba(36, 31, 46, .3); }
+.anmelde-karte:focus-visible { outline: 3px solid var(--blau); outline-offset: 4px; }
+@keyframes ak-rein { to { opacity: 1; translate: 0 0; } }
+/* das Kalenderblatt: alle Maße in em, damit es in jeder Größe gleich aussieht (auch im Intro) */
+.ak-blatt {
+  position: relative; display: block; flex: none; width: 8.4em; font-size: 21px; margin-top: -1.5em;
+  border-radius: .8em; background: #fff; text-align: center; rotate: 4deg;
+  box-shadow: 0 .9em 1.6em -1em rgba(36, 31, 46, .5), 0 0 0 1px rgba(36, 31, 46, .07);
+}
+.ak-ringe { position: absolute; z-index: 2; top: -.3em; left: 1.7em; right: 1.7em; display: flex; justify-content: space-between; }
+.ak-ringe i { width: .32em; height: .9em; border-radius: .2em; background: var(--tinte); }
+.ak-monat {
+  display: block; padding: .78em 0 .62em; border-radius: 1.28em 1.28em 0 0; background: var(--rot); color: #fff;
+  font: 800 .62em/1 var(--anzeige); letter-spacing: .16em; text-transform: uppercase;
+}
+.ak-zahl { position: relative; display: block; padding: .16em 0 .3em; font: 800 2.3em/1 var(--anzeige); letter-spacing: -.05em; }
+.ak-kringel { position: absolute; left: 4%; top: 0; width: 92%; height: 100%; overflow: visible; }
+.ak-kringel path {
+  fill: none; stroke: var(--gelb); stroke-width: .12em; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100; stroke-dashoffset: 100; animation: ak-kringeln 1.2s var(--weich) 2.1s forwards;
+}
+@keyframes ak-kringeln { to { stroke-dashoffset: 0; } }
+.ak-text { display: flex; flex-direction: column; align-items: center; margin-top: 18px; }
+.ak-dach { font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--leise); }
+.ak-titel { margin-top: 8px; font: 800 1.55rem/1.08 var(--anzeige); letter-spacing: -.03em; }
+.ak-unter { margin-top: 8px; color: var(--leise); line-height: 1.45; }
+.ak-fuss { display: flex; align-items: center; justify-content: space-between; gap: 12px; align-self: stretch; margin-top: 16px; }
+.ak-lage { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; background: var(--sanft); font-size: .9rem; font-weight: 700; text-align: start; line-height: 1.25; }
+.ak-lage i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); animation: ak-puls 2s ease-out infinite; }
+.anmelde-karte.offen .ak-lage i { background: var(--gruen); }
+@keyframes ak-puls { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--orange) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.ak-pfeil { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--tinte); color: #fff; transition: transform .45s var(--feder); }
+.ak-pfeil svg { width: 20px; height: 20px; }
+.anmelde-karte:hover .ak-pfeil { transform: translateX(4px) rotate(-8deg); }
+@media (max-width: 860px) {
+  .held-raster { grid-template-areas: "bild" "karte" "text"; grid-template-rows: auto; row-gap: 0; }
+  .anmelde-karte {
+    flex-direction: row; align-items: center; gap: 16px; justify-self: stretch; width: auto; max-width: 560px;
+    margin: 22px 0 6px; padding: 14px 14px 14px 18px; text-align: start; rotate: 0deg;
+  }
+  .anmelde-karte:hover { rotate: 0deg; }
+  .ak-blatt { font-size: 11px; margin-top: 0; rotate: -4deg; }
+  .ak-text { align-items: flex-start; margin-top: 0; min-width: 0; flex: 1; }
+  .ak-dach { font-size: .7rem; }
+  .ak-titel { font-size: 1.18rem; margin-top: 4px; }
+  .ak-unter { display: none; }
+  .ak-fuss { margin-top: 8px; }
+  .ak-lage { padding: 6px 11px; font-size: .82rem; }
+  .ak-lang { display: none; }
+  .ak-pfeil { width: 36px; height: 36px; }
+}
+
+/* ── Intro zur Begrüßung (js/start.js) ── */
+/* Decke, bis das Intro übernimmt (nach 6 s fällt sie von selbst weg, falls etwas schiefgeht) */
+html.intro-an::after { content: ""; position: fixed; inset: 0; z-index: 9998; background: var(--papier); }
+html.intro-an, html.intro-laeuft { overflow: hidden; scrollbar-gutter: stable; }
+/* das Startbild wartet, bis das Intro fertig ist */
+html.intro-an .held *, html.intro-laeuft .held * { animation-play-state: paused !important; }
+html.intro-war .anmelde-karte { animation: none; opacity: 1; translate: 0 0; }
+html.intro-war .ak-kringel path { animation: none; stroke-dashoffset: 0; }
+html.intro-logo .marke img, html.intro-blatt .anmelde-karte .ak-blatt { visibility: hidden; }
+html.intro-kopf .navi, html.intro-kopf .menue-knopf { opacity: 0; }
+html.intro-kopf-rein .navi, html.intro-kopf-rein .menue-knopf { animation: intro-kopf .8s var(--weich) both; }
+@keyframes intro-kopf { from { opacity: 0; translate: 0 -10px; } }
+#intro { position: fixed; inset: 0; z-index: 9999; overflow: hidden; background: var(--papier); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#intro .in-logo { position: absolute; left: 50%; top: max(26px, 6vh); width: min(68vw, 380px); height: auto; translate: -50% 0; }
+#intro .in-mitte { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14vh 18px 6vh; text-align: center; }
+#intro .in-bogen-feld { position: relative; width: min(86vw, 560px, 54vh); aspect-ratio: 200 / 104; }
+#intro .in-bogen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 98%; }
+#intro .in-bogen path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#intro .in-blatt { position: absolute; left: 50%; bottom: 0; margin: 0; translate: -50% 0; transform-origin: 50% 50%; }
+#intro .in-titel { margin-top: clamp(18px, 3.4vh, 34px); font: 800 clamp(2.1rem, 6.4vw, 4.8rem)/1 var(--anzeige); letter-spacing: -.045em; color: var(--tinte); }
+#intro .in-titel .wort > span { transform: translateY(130%); animation: none; }
+#intro .in-rot { position: relative; color: var(--rot); white-space: nowrap; }
+#intro .in-rot .kritzel path { animation: none; opacity: 0; }
+#intro .in-unter { margin-top: clamp(12px, 2vh, 20px); max-width: 30ch; font-size: clamp(1.05rem, 1.8vw, 1.4rem); line-height: 1.45; color: var(--leise); opacity: 0; }
+#intro .in-weiter {
+  position: absolute; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); height: 38px; padding: 0 16px; border: 1.5px solid var(--linie);
+  border-radius: 999px; background: var(--karte); color: var(--leise); font: 700 .85rem/1 var(--text); cursor: pointer;
+}
+#intro .in-weiter:hover { color: var(--tinte); border-color: var(--tinte); }
+
 /* ── Laufband ───────────────────────────────────────────────── */
 .laufband {
   background: var(--nacht); color: var(--nacht-text);

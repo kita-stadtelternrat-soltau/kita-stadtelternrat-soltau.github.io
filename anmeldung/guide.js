@@ -2,7 +2,8 @@
    Ohne Bibliotheken und ohne Cookies. Es wird nichts gespeichert und nichts verschickt:
    Die Sprache steht nur in der Adresse (?sprache=tr), damit man den Link genau so weitergeben kann.
    Zum Ausprobieren eines anderen Tages: ?heute=2027-01-12
-   Bis zum Start der Anmeldung (A.start) steht nur eine Ankündigung da. Den Guide trotzdem ansehen: ?vorschau */
+   Bis zum Start der Anmeldung (A.start) steht nur eine Ankündigung da, nur auf Deutsch.
+   Den Guide trotzdem ansehen: ?vorschau */
 (function () {
   'use strict';
 
@@ -109,7 +110,6 @@
   function ergaenzen(L) {
     if (L.ergaenzt) return;
     L.ergaenzt = true;
-    if (!L.warten) L.warten = A.texte.de.warten;
     A.texte.de.schritte.forEach(function (d, i) {
       var s = L.schritte[i];
       if (!s) { L.schritte[i] = d; return; }
@@ -141,7 +141,7 @@
   }
   // Spricht der Browser eine unserer Sprachen, bieten wir sie an, statt einfach umzuschalten
   function anbieten() {
-    if (sprache !== 'de') return;
+    if (sprache !== 'de' || warten()) return;
     var liste = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
     var code = null;
     for (var x = 0; x < liste.length; x++) {
@@ -220,14 +220,16 @@
     var raster = el('div', { class: 'huelle g-held-raster' });
     var text = el('div', { class: 'g-held-text' });
 
-    var sp = el('div', { class: 'g-sprachen', role: 'group', 'aria-label': T.sprache }, [el('span', { class: 'g-welt', html: SVG.welt })]);
-    A.sprachen.forEach(function (s) {
-      var b = el('button', { type: 'button', lang: s.code, dir: s.rtl ? 'rtl' : 'ltr', 'aria-pressed': s.code === sprache ? 'true' : 'false', text: s.name });
-      b.addEventListener('click', function () { wechseln(s.code); });
-      sp.appendChild(b);
-    });
-    text.appendChild(sp);
-    if (T.hinweisUebersetzung) text.appendChild(el('p', { class: 'g-uebersetzt', text: T.hinweisUebersetzung }));
+    if (!warten()) {
+      var sp = el('div', { class: 'g-sprachen', role: 'group', 'aria-label': T.sprache }, [el('span', { class: 'g-welt', html: SVG.welt })]);
+      A.sprachen.forEach(function (s) {
+        var b = el('button', { type: 'button', lang: s.code, dir: s.rtl ? 'rtl' : 'ltr', 'aria-pressed': s.code === sprache ? 'true' : 'false', text: s.name });
+        b.addEventListener('click', function () { wechseln(s.code); });
+        sp.appendChild(b);
+      });
+      text.appendChild(sp);
+      if (T.hinweisUebersetzung) text.appendChild(el('p', { class: 'g-uebersetzt', text: T.hinweisUebersetzung }));
+    }
 
     text.appendChild(el('p', { class: 'dachzeile einblenden', style: '--d:.05s' }, [el('i'), T.dach]));
     var W = warten() ? T.warten : null;
@@ -960,7 +962,8 @@
     if (m && leiste && wurzel.contains(leiste)) setTimeout(function () { leiste.scrollIntoView({ block: 'start' }); }, 60);
     anbieten();
   }
-  if (wunsch && wunsch !== 'de' && codes.indexOf(wunsch) !== -1) {
+  // Die Ankündigung gibt es nur auf Deutsch
+  if (wunsch && wunsch !== 'de' && codes.indexOf(wunsch) !== -1 && !warten()) {
     laden(wunsch, function () { sprache = wunsch; T = A.texte[wunsch]; los(); }, los);
   } else {
     los();

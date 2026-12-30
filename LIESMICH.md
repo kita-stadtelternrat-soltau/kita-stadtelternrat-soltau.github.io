@@ -146,6 +146,16 @@ passende Stelle weiter. Die Liste steht oben in `404.html`.
   danach von allein. Steht gar nichts an, erscheint ein Hinweis mit Link zur
   Stadt. Klappt der Abgleich nicht, etwa weil die Stadt ihre Seite umbaut,
   schickt GitHub eine Mail an das StER-Konto.
+- **Intro und Anmelde-Karte auf der Startseite** (`js/start.js`): Beim Öffnen
+  der Startseite malen die Stifte einen Regenbogen, darunter erscheint die
+  Ankündigung, dann fliegen Logo und Kalenderblatt an ihren Platz (gut 4 s,
+  Antippen überspringt). Kein Intro bei „Bewegung reduzieren“, beim Sprung zu
+  einem Abschnitt (#…) und beim Zurückkommen von einer Unterseite. Testen mit
+  `?intro=an` oder `?intro=aus`, ein anderer Tag mit `?heute=2027-01-10`. Die
+  Karte im Startbild trägt den Zeitraum in `data-start` und `data-ende`: vorher
+  zählt sie bis zum Start, währenddessen bis zum Schluss, danach verschwindet
+  sie, und das Intro sagt nur noch „Schön, dass ihr da seid!“. Für 2028 die
+  beiden Daten und die Jahreszahlen in der Karte tauschen.
 - **Anmelde-Guide** (`anmeldung/`): Alle deutschen Texte, Daten und Links
   stehen in `anmeldung/texte.js`, ganz oben der Zeitraum (`start`, `ende`).
   Für 2028 dort die Daten und die Jahreszahlen tauschen, dann in
@@ -155,7 +165,7 @@ passende Stelle weiter. Die Liste steht oben in `404.html`.
   `sprachen` eintragen. Zum Testen eines anderen Tages `?heute=2027-01-10` an
   die Adresse hängen. Die Formularbilder sind nachgebaut, solange es kein
   echtes Formular zum Abfotografieren gibt.
-  Bis zum Start (`start`) zeigt die Seite nur eine Ankündigung mit Vorschau,
+  Bis zum Start (`start`) zeigt die Seite nur eine Ankündigung (nur Deutsch) mit Vorschau,
   ab dem Starttag um Mitternacht von selbst den ganzen Guide. Vorher ansehen:
   `?vorschau` an die Adresse hängen.
 - **Kita-Liste** (Abschnitt `kitas`): Telefon und E-Mail so, wie die Stadt sie

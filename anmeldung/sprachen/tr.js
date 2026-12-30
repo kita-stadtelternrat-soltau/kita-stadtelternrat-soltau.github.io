@@ -145,24 +145,6 @@ ANMELDUNG.texte.tr = {
     ]
   },
 
-  warten: {
-    titel: 'Rehberimiz geri geliyor.',
-    unter: '6 Ocak 2027’den itibaren Soltau Belediyesi’nin kayıt formunu burada sizinle adım adım dolduruyoruz – tıklayarak ve altı dilde. Çocuğunuzu 6–20 Ocak arasında kaydettirebilirsiniz.',
-    knopf: 'Şimdiden yapabilecekleriniz',
-    vorschauDach: '6 Ocak’tan itibaren burada',
-    vorschauTitel: 'Rehber böyle görünüyor',
-    vorschauText: 'İlk tıklamadan göndermeye kadar dokuz adım. Formun her bölümünde neyin nereye yazılacağını gösteriyoruz.',
-    jetztDach: 'Şimdiden hazırlanın',
-    jetztTitel: 'Şimdiden yapabilecekleriniz',
-    jetzt: [
-      { t: 'İşveren belgesini alın', d: 'En uzun süren budur. Belediyenin şablonunu alın ve Yılbaşı’ndan hemen sonra işvereninize verin.' },
-      { t: 'Kitaları seçin', d: 'İstediğiniz Kita’yı ve birincisi doluysa diye iki tane daha seçin.' },
-      { t: 'Tarihleri not edin', d: 'Form 6–20 Ocak arasında açık. İlk tıklayanın önceliği yok, ama 20 Ocak’tan sonra kapanıyor.' }
-    ],
-    kitasLink: 'Soltau’daki Kitalar',
-    fragen: 'Önceden sorularınız mı var? Bize yazın.'
-  },
-
   kontakt: { titel: 'Sizin için buradayız', mail: 'E-posta yaz', whatsapp: 'WhatsApp', telefon: 'Ara' },
   fertig: 'Kayıtta bol şans!',
   gruss: 'Soltau Kita Veli Konseyi (Kita-Stadtelternrat)'

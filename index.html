@@ -18,7 +18,10 @@
 <link rel="preload" href="schriften/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/stil.css">
 <script>document.documentElement.classList.add('js')</script>
+<script>/* Intro zur Begrüßung (js/start.js): nicht bei „Bewegung reduzieren“, nicht beim Sprung zu einem Abschnitt (#…), nicht beim Zurückkommen von einer Unterseite. ?intro=an / ?intro=aus zum Ausprobieren */
+(function(){var h=document.documentElement,q=location.search;try{var an=/[?&]intro=an\b/.test(q),aus=/[?&]intro=aus\b/.test(q)||!!location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches,intern=/^https?:/.test(location.origin)&&document.referrer.indexOf(location.origin+'/')===0;if(an||!(aus||intern)){h.classList.add('intro-an');setTimeout(function(){h.classList.remove('intro-an')},6000)}}catch(e){}})();</script>
 <script src="js/bewegung.js" defer></script>
+<script src="js/start.js" defer></script>
 </head>
 <body>
 <a class="springen" href="#inhalt">Zum Inhalt springen</a>
@@ -65,6 +68,22 @@
           <a class="knopf" href="#neuigkeiten">Was gerade los ist</a>
         </div>
       </div>
+      <a class="anmelde-karte" href="anmeldung/" data-start="2027-01-06" data-ende="2027-01-20">
+        <span class="ak-blatt" aria-hidden="true">
+          <span class="ak-ringe"><i></i><i></i></span>
+          <span class="ak-monat">Januar 2027</span>
+          <span class="ak-zahl">6.–20.<svg class="ak-kringel" viewBox="0 0 300 130" preserveAspectRatio="none"><path pathLength="100" d="M168 10C88 4 14 26 10 66s70 58 150 56 132-26 130-62S232 2 120 16"/></svg></span>
+        </span>
+        <span class="ak-text">
+          <span class="ak-dach">Kita-Anmeldung 2027</span>
+          <strong class="ak-titel">Unser Guide kommt am 6.&nbsp;Januar.</strong>
+          <span class="ak-unter">Dann gehen wir das Formular der Stadt Schritt für Schritt mit euch durch.</span>
+          <span class="ak-fuss">
+            <span class="ak-lage"><i></i><span>Anmeldung vom 6. bis 20. Januar</span></span>
+            <span class="ak-pfeil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </span>
+      </a>
       <div class="held-bild" aria-hidden="true">
         <div class="held-schatten"></div>
         <div class="stifte">

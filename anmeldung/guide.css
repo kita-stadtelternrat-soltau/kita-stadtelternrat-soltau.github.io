@@ -53,6 +53,7 @@
 @keyframes g-angebot { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
 
 .g-held .dachzeile { margin-top: clamp(30px, 4vw, 46px); --c: var(--gruen); }
+.g-vorher .g-held-text > .dachzeile:first-child { margin-top: 0; }
 .g-titel { font-size: clamp(2.9rem, 7.6vw, 6.6rem); line-height: .95; letter-spacing: -.045em; margin-top: 18px; max-width: 13ch; }
 .g-unter { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.55; color: var(--leise); max-width: 42ch; margin-top: 26px; }
 .g-unter b { color: var(--tinte); }

@@ -145,24 +145,6 @@ ANMELDUNG.texte.en = {
     ]
   },
 
-  warten: {
-    titel: 'Our guide is coming back.',
-    unter: 'From 6 January 2027 we will take you through the City of Soltau’s registration form step by step, right here – click by click and in six languages. You can register your child from 6 to 20 January.',
-    knopf: 'What you can do now',
-    vorschauDach: 'Here from 6 January',
-    vorschauTitel: 'This is what the guide looks like',
-    vorschauText: 'Nine steps from the first click to sending the form. For every part of the form we show you what goes where.',
-    jetztDach: 'Get ready now',
-    jetztTitel: 'What you can do now',
-    jetzt: [
-      { t: 'Get the employer certificate', d: 'This takes the longest. Get the city’s template and give it to your employer right after New Year.' },
-      { t: 'Choose your Kitas', d: 'Pick your preferred Kita and two more, in case the first one is full.' },
-      { t: 'Note the dates', d: 'The form is open from 6 to 20 January. It doesn’t matter who clicks first, but after the 20th it is closed.' }
-    ],
-    kitasLink: 'See all Kitas in Soltau',
-    fragen: 'Questions before then? Get in touch.'
-  },
-
   kontakt: { titel: 'We are here for you', mail: 'Write an email', whatsapp: 'WhatsApp', telefon: 'Call' },
   fertig: 'Good luck with your registration!',
   gruss: 'Your Kita-Stadtelternrat Soltau'
