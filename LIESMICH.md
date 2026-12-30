@@ -149,8 +149,9 @@ passende Stelle weiter. Die Liste steht oben in `404.html`.
 - **Intro und Anmelde-Karte auf der Startseite** (`js/start.js`): Beim Öffnen
   der Startseite malen die Stifte einen Regenbogen, darunter erscheint die
   Ankündigung, dann fliegen Logo und Kalenderblatt an ihren Platz (gut 4 s,
-  Antippen überspringt). Kein Intro bei „Bewegung reduzieren“, beim Sprung zu
-  einem Abschnitt (#…) und beim Zurückkommen von einer Unterseite. Testen mit
+  Antippen überspringt). Es kommt beim Öffnen und bei jedem Neuladen, nicht
+  bei „Bewegung reduzieren“, beim Sprung von außen zu einem Abschnitt (#…) und
+  beim Klick von einer Unterseite zurück. Testen mit
   `?intro=an` oder `?intro=aus`, ein anderer Tag mit `?heute=2027-01-10`. Die
   Karte im Startbild trägt den Zeitraum in `data-start` und `data-ende`: vorher
   zählt sie bis zum Start, währenddessen bis zum Schluss, danach verschwindet

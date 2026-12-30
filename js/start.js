@@ -9,7 +9,7 @@
 // Ohne Anmeldezeit (nach data-ende) heißt es nur „Schön, dass ihr da seid!“.
 // Ob es läuft, entscheidet das kleine Skript im Kopf von index.html (Klasse intro-an).
 // Antippen, eine Taste oder „Überspringen“ beendet es sofort.
-// Zum Ausprobieren: ?intro=an, ?intro=aus, ?heute=2027-01-10
+// Es kommt beim Öffnen und bei jedem Neuladen. Zum Ausprobieren: ?intro=an, ?intro=aus, ?heute=2027-01-10
 (function () {
   'use strict';
 
@@ -63,8 +63,15 @@
   var WEICH = 'cubic-bezier(.22, 1, .36, 1)', FEDER = 'cubic-bezier(.34, 1.56, .64, 1)', FLUG = 'cubic-bezier(.65, 0, .3, 1)';
   var NS = 'http://www.w3.org/2000/svg';
 
+  // Beim Neuladen ganz nach oben (die Seite scrollt sonst weich, daher „instant“); einen Abschnitt (#…) gibt’s nach dem Intro
+  function nachOben() { if (!w.scrollY) return; try { w.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { w.scrollTo(0, 0); } }
+  function zumAbschnitt() {
+    var id = location.hash.slice(1), z = null;
+    try { z = id && d.getElementById(decodeURIComponent(id)); } catch (e) { /* kaputter Anker */ }
+    if (z) z.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) { /* egal */ }
-  if (w.scrollY) w.scrollTo(0, 0);
+  nachOben();
 
   // Ein Regenbogen wie mit Wachsmalstift: leicht zittrige Halbkreise, darauf ein heller Wachsglanz
   function bogen(r, zitter) {
@@ -170,11 +177,12 @@
     try { abflug(schnell); } catch (e) { aufraeumen(); }
   }
   function aufraeumen() {
-    if (ov.parentNode) ov.remove();
+    if (ov.parentNode) { ov.remove(); zumAbschnitt(); }
     html.classList.remove('intro-laeuft', 'intro-logo', 'intro-blatt', 'intro-kopf', 'intro-kopf-rein');
     vorbei = true;
   }
   function abflug(schnell) {
+    nachOben();   // falls der Browser inzwischen zum Abschnitt gesprungen ist
     var f = schnell ? .55 : 1;
     // laufende Bewegungen an ihr Ende setzen, dann von dort aus weiter
     laeufe.forEach(function (a) { try { a.finish(); } catch (e) { /* schon fertig */ } });
@@ -231,6 +239,7 @@
     setTimeout(function () {
       ov.remove();
       html.classList.remove('intro-kopf-rein');
+      zumAbschnitt();
       try { history.scrollRestoration = 'auto'; } catch (e) { /* egal */ }
       vorbei = true;
     }, 1400 * f);

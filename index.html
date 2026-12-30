@@ -18,8 +18,8 @@
 <link rel="preload" href="schriften/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/stil.css">
 <script>document.documentElement.classList.add('js')</script>
-<script>/* Intro zur Begrüßung (js/start.js): nicht bei „Bewegung reduzieren“, nicht beim Sprung zu einem Abschnitt (#…), nicht beim Zurückkommen von einer Unterseite. ?intro=an / ?intro=aus zum Ausprobieren */
-(function(){var h=document.documentElement,q=location.search;try{var an=/[?&]intro=an\b/.test(q),aus=/[?&]intro=aus\b/.test(q)||!!location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches,intern=/^https?:/.test(location.origin)&&document.referrer.indexOf(location.origin+'/')===0;if(an||!(aus||intern)){h.classList.add('intro-an');setTimeout(function(){h.classList.remove('intro-an')},6000)}}catch(e){}})();</script>
+<script>/* Intro zur Begrüßung (js/start.js): kommt beim Öffnen und bei jedem Neuladen. Nicht bei „Bewegung reduzieren“, nicht beim Sprung von außen zu einem Abschnitt (#…), nicht beim Klick von einer Unterseite zurück. ?intro=an / ?intro=aus zum Ausprobieren */
+(function(){var h=document.documentElement,q=location.search;try{var p=window.performance,n=p&&p.getEntriesByType&&p.getEntriesByType('navigation')[0],neu=n?n.type==='reload':!!(p&&p.navigation&&p.navigation.type===1),ruhig=/[?&]intro=aus\b/.test(q)||matchMedia('(prefers-reduced-motion: reduce)').matches,an=/[?&]intro=an\b/.test(q),intern=!!location.hash||/^https?:/.test(location.origin)&&document.referrer.indexOf(location.origin+'/')===0;if(an||neu&&!ruhig||!(ruhig||intern)){h.classList.add('intro-an');setTimeout(function(){h.classList.remove('intro-an')},6000)}}catch(e){}})();</script>
 <script src="js/bewegung.js" defer></script>
 <script src="js/start.js" defer></script>
 </head>
