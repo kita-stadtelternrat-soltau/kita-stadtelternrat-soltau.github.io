@@ -8,7 +8,7 @@ Cookies und kein Tracking.
 index.html                    Startseite (alle Bereiche auf einer Seite)
 neuigkeiten/index.html        Alle Beiträge, nach Jahren
 neuigkeiten/*.html            die Beiträge
-anmeldung/                    Anmelde-Guide zum Durchklicken (texte.js, sprachen/*.js)
+anmeldung/                    Anmelde-Guide zum Durchklicken (texte.js), nur auf Deutsch
 impressum.html, datenschutz.html
 404.html                      Fehlerseite, leitet alte Wix-Adressen weiter
 css/stil.css                  Aussehen und Bewegung
@@ -159,14 +159,11 @@ passende Stelle weiter. Die Liste steht oben in `404.html`.
   beiden Daten und die Jahreszahlen in der Karte tauschen.
 - **Anmelde-Guide** (`anmeldung/`): Alle deutschen Texte, Daten und Links
   stehen in `anmeldung/texte.js`, ganz oben der Zeitraum (`start`, `ende`).
-  Für 2028 dort die Daten und die Jahreszahlen tauschen, dann in
-  `anmeldung/sprachen/*.js` dasselbe. Die Übersetzungen enthalten nur Text,
-  Farben, Bilder und Links nehmen sie aus der deutschen Fassung. Eine neue
-  Sprache: eine Datei in `sprachen/` anlegen und oben in `texte.js` bei
-  `sprachen` eintragen. Zum Testen eines anderen Tages `?heute=2027-01-10` an
+  Für 2028 dort die Daten und die Jahreszahlen tauschen. Den Guide gibt es
+  nur auf Deutsch, ohne Sprachauswahl (so entschieden am 30.12.2026). Zum Testen eines anderen Tages `?heute=2027-01-10` an
   die Adresse hängen. Die Formularbilder sind nachgebaut, solange es kein
   echtes Formular zum Abfotografieren gibt.
-  Bis zum Start (`start`) zeigt die Seite nur eine Ankündigung (nur Deutsch) mit Vorschau,
+  Bis zum Start (`start`) zeigt die Seite nur eine Ankündigung mit Vorschau,
   ab dem Starttag um Mitternacht von selbst den ganzen Guide. Vorher ansehen:
   `?vorschau` an die Adresse hängen.
 - **Kita-Liste** (Abschnitt `kitas`): Telefon und E-Mail so, wie die Stadt sie

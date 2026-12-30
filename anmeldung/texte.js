@@ -1,6 +1,4 @@
-/* Texte des Anmelde-Guides, in allen Sprachen.
-   Begriffe, die so im Formular der Stadt stehen, bleiben in jeder Sprache deutsch
-   und stehen in <bdi lang="de">…</bdi>: Das Formular gibt es nur auf Deutsch.
+/* Texte des Anmelde-Guides, nur auf Deutsch.
    {n} und {i} werden beim Anzeigen ersetzt. */
 
 window.ANMELDUNG = {
@@ -9,19 +7,9 @@ window.ANMELDUNG = {
   formular: 'https://www.soltau.de/home/familie-gesundheit-bildung-soziales/kinder/kitaanmeldung.aspx',
   bescheinigung: 'https://www.soltau.de/ResourceImage.aspx?raid=45623',
 
-  sprachen: [
-    { code: 'de', name: 'Deutsch' },
-    { code: 'en', name: 'English' },
-    { code: 'tr', name: 'Türkçe' },
-    { code: 'ar', name: 'العربية', rtl: true },
-    { code: 'uk', name: 'Українська' },
-    { code: 'ru', name: 'Русский' }
-  ],
-
   texte: {}
 };
 
-/* ───────────────────────────── Deutsch ───────────────────────────── */
 ANMELDUNG.texte.de = {
   seitentitel: 'Kita-Anmeldung 2027 Schritt für Schritt',
   dach: 'Kita-Anmeldung 2027',
@@ -51,9 +39,6 @@ ANMELDUNG.texte.de = {
     vonVorn: 'Nochmal von vorn'
   },
   schrittVon: 'Schritt {i} von {n}',
-  sprache: 'Sprache',
-  hinweisUebersetzung: '',
-  angebot: 'Diesen Guide gibt es auch auf Deutsch.',
   offenLassen: 'Tipp: Lasst diesen Guide offen, während ihr das Formular ausfüllt. Es öffnet sich in einem neuen Tab.',
   hinweisStadt: 'Wir sind der Stadtelternrat, nicht die Stadt. Verbindlich ist, was die Stadt Soltau sagt.',
   beispiel: 'Beispielansicht',
@@ -75,7 +60,7 @@ ANMELDUNG.texte.de = {
       dach: 'Vorbereiten', titel: 'Das legt ihr euch bereit',
       text: 'Hakt ab, was ihr schon habt. Dann geht das Formular in einer Viertelstunde.',
       liste: [
-        'Die <bdi lang="de">Arbeitgeberbescheinigung</bdi>, für jeden Elternteil, der arbeitet, studiert oder eine Ausbildung macht',
+        'Die Arbeitgeberbescheinigung, für jeden Elternteil, der arbeitet, studiert oder eine Ausbildung macht',
         'Name und Geburtsdatum eures Kindes, das geht auch schon vor der Geburt',
         'Eure Wunsch-Kita und zwei Ausweichmöglichkeiten',
         'Die Betreuungszeit, die ihr braucht, zum Beispiel 8 bis 16 Uhr',
@@ -104,9 +89,9 @@ ANMELDUNG.texte.de = {
       text: 'Seid hier genau. Diese Angaben entscheiden über die Punkte bei der Vergabe.',
       punkte: [
         { t: 'Alleinerziehend oder zusammenlebend', d: 'Alleinerziehende werden besonders berücksichtigt. Kreuzt das nur an, wenn es stimmt.' },
-        { t: 'Berufstätigkeit', d: 'Klickt auf <bdi lang="de">Ja</bdi>, wenn ihr arbeitet, studiert oder in Ausbildung seid. Dann öffnen sich neue Felder.' },
+        { t: 'Berufstätigkeit', d: 'Klickt auf Ja, wenn ihr arbeitet, studiert oder in Ausbildung seid. Dann öffnen sich neue Felder.' },
         { t: 'Beschäftigungsumfang', d: 'Geringfügig bis 15 Stunden, halbtags 16 bis 27, ganztags ab 28 Stunden. Ehrlich angeben, das wird mit der Bescheinigung abgeglichen.' },
-        { t: 'Hochladen', d: 'Beim Feld <bdi lang="de">Dokument hochladen</bdi> kommt die Arbeitgeberbescheinigung rein.' },
+        { t: 'Hochladen', d: 'Beim Feld Dokument hochladen kommt die Arbeitgeberbescheinigung rein.' },
         { t: 'Der zweite Elternteil', d: 'Lebt ihr zusammen, füllt auch die Daten des zweiten Elternteils aus, mit eigener Bescheinigung. Arbeiten beide, gibt das deutlich mehr Punkte.' }
       ]
     },
@@ -114,9 +99,9 @@ ANMELDUNG.texte.de = {
       id: 'kind', farbe: 'tuerkis', bild: 'formKind',
       dach: 'Formular · Teil B', titel: 'Euer Kind',
       punkte: [
-        { t: 'Noch nicht geboren?', d: 'Geht trotzdem. Tragt beim Vornamen einfach <bdi lang="de">Baby</bdi> ein. Nach der Geburt reicht ihr Name und Geburtsdatum schriftlich bei der Stadt nach.' },
+        { t: 'Noch nicht geboren?', d: 'Geht trotzdem. Tragt beim Vornamen einfach Baby ein. Nach der Geburt reicht ihr Name und Geburtsdatum schriftlich bei der Stadt nach.' },
         { t: 'Impfungen', d: 'Im Formular oft freiwillig. Spätestens bei der Aufnahme in die Kita braucht ihr den Nachweis über den Masernschutz.' },
-        { t: 'Schon bei einer Tagesmutter?', d: 'Dann tragt das unter <bdi lang="de">Bisherige Einrichtung</bdi> ein.' }
+        { t: 'Schon bei einer Tagesmutter?', d: 'Dann tragt das unter Bisherige Einrichtung ein.' }
       ]
     },
     {
@@ -142,7 +127,7 @@ ANMELDUNG.texte.de = {
       dach: 'Formular · Teil E', titel: 'Letzte Angaben und absenden',
       punkte: [
         { t: 'Besonderheiten', d: 'Förderbedarf, Allergien, Logopädie: alles, was die Kita wissen sollte.' },
-        { t: 'Haken und Senden', d: 'Den Haken beim Datenschutz setzen und auf <bdi lang="de">Senden</bdi> klicken. Fertig.' }
+        { t: 'Haken und Senden', d: 'Den Haken beim Datenschutz setzen und auf Senden klicken. Fertig.' }
       ],
       tipp: 'Macht vor dem Absenden einen Screenshot. Eine Bestätigung per Post gibt es meistens nicht.'
     },
@@ -181,7 +166,7 @@ ANMELDUNG.texte.de = {
   // Bis zum Start der Anmeldung steht hier nur die Ankündigung
   warten: {
     titel: 'Unser Guide kommt wieder.',
-    unter: 'Ab 6. Januar 2027 gehen wir hier das Anmeldeformular der Stadt Soltau Schritt für Schritt mit euch durch, zum Durchklicken und in sechs Sprachen. Anmelden könnt ihr euer Kind vom 6. bis 20. Januar.',
+    unter: 'Ab 6. Januar 2027 gehen wir hier das Anmeldeformular der Stadt Soltau Schritt für Schritt mit euch durch, zum Durchklicken. Anmelden könnt ihr euer Kind vom 6. bis 20. Januar.',
     knopf: 'Was ihr jetzt schon tun könnt',
     vorschauDach: 'Ab 6. Januar hier',
     vorschauTitel: 'So sieht der Guide aus',

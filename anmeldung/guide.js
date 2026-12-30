@@ -1,8 +1,8 @@
 /* Kita-Anmeldung zum Durchklicken.
-   Ohne Bibliotheken und ohne Cookies. Es wird nichts gespeichert und nichts verschickt:
-   Die Sprache steht nur in der Adresse (?sprache=tr), damit man den Link genau so weitergeben kann.
+   Ohne Bibliotheken und ohne Cookies. Es wird nichts gespeichert und nichts verschickt.
+   Nur auf Deutsch, ohne Sprachauswahl (Brians Entscheidung, 30.12.2026).
    Zum Ausprobieren eines anderen Tages: ?heute=2027-01-12
-   Bis zum Start der Anmeldung (A.start) steht nur eine Ankündigung da, nur auf Deutsch.
+   Bis zum Start der Anmeldung (A.start) steht nur eine Ankündigung da.
    Den Guide trotzdem ansehen: ?vorschau */
 (function () {
   'use strict';
@@ -12,12 +12,11 @@
   if (!A || !wurzel) return;
 
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var codes = A.sprachen.map(function (s) { return s.code; });
   var such = new URLSearchParams(location.search);
   var testHeute = /^\d{4}-\d{2}-\d{2}$/.test(such.get('heute') || '') ? such.get('heute') : null;
   var vorschau = such.has('vorschau');
 
-  var sprache = 'de', T = A.texte.de;
+  var T = A.texte.de;
   var aktuell = 0, alleZeigen = false, konfettiGezeigt = false;
   var haken = {};
   var schritte = [], segmente = [];
@@ -33,7 +32,6 @@
     extern: '<svg class="symbol" viewBox="0 0 24 24" ' + STRICH + ' stroke-width="2.2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
     teilen: '<svg class="symbol" viewBox="0 0 24 24" ' + STRICH + ' stroke-width="2.2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
     nochmal: '<svg class="symbol" viewBox="0 0 24 24" ' + STRICH + ' stroke-width="2.4"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>',
-    welt: '<svg viewBox="0 0 24 24" ' + STRICH + ' stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3z"/></svg>',
     warnung: '<svg viewBox="0 0 24 24" ' + STRICH + ' stroke-width="2.2"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>',
     tipp: '<svg viewBox="0 0 24 24" ' + STRICH + ' stroke-width="2.2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
     haken: '<svg viewBox="0 0 24 24" ' + STRICH + ' stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -88,7 +86,6 @@
   function f(text, werte) { return text.replace(/\{(\w+)\}/g, function (_, k) { return werte[k]; }); }
   function tag(iso) { var t = iso.split('-'); return new Date(+t[0], +t[1] - 1, +t[2]); }
   function heute() { if (testHeute) return tag(testHeute); var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
-  function istRtl() { return A.sprachen.some(function (s) { return s.code === sprache && s.rtl; }); }
   // Zurücksetzen ohne Übergänge, sonst liefe alles sichtbar rückwärts
   function sofort(k, tun) { k.classList.add('g-sofort'); tun(); void k.offsetWidth; k.classList.remove('g-sofort'); }
 
@@ -105,67 +102,8 @@
   }
   function warten() { return !vorschau && lage().art === 'vorher'; }
 
-  // ── Sprachen ──
-  // Die Übersetzungen enthalten nur Text. Farben, Bilder und Links kommen aus der deutschen Fassung.
-  function ergaenzen(L) {
-    if (L.ergaenzt) return;
-    L.ergaenzt = true;
-    A.texte.de.schritte.forEach(function (d, i) {
-      var s = L.schritte[i];
-      if (!s) { L.schritte[i] = d; return; }
-      ['id', 'farbe', 'bild', 'kontakt'].forEach(function (k) { if (s[k] === undefined && d[k] !== undefined) s[k] = d[k]; });
-      if (d.link) s.link = { text: (s.link && s.link.text) || d.link.text, href: d.link.href };
-      if (d.punkte && s.punkte) s.punkte.forEach(function (p, j) { if (d.punkte[j] && d.punkte[j].link) p.link = d.punkte[j].link; });
-    });
-  }
-  function laden(code, ok, fehler) {
-    if (A.texte[code]) { ergaenzen(A.texte[code]); ok(); return; }
-    var s = document.createElement('script');
-    s.src = 'sprachen/' + code + '.js';
-    s.onload = function () { if (A.texte[code]) { ergaenzen(A.texte[code]); ok(); } else if (fehler) fehler(); };
-    s.onerror = function () { if (fehler) fehler(); };
-    document.head.appendChild(s);
-  }
-  function wechseln(code) {
-    if (code === sprache) return;
-    laden(code, function () {
-      var y = window.scrollY;
-      sprache = code;
-      T = A.texte[code];
-      bauen();
-      window.scrollTo(0, y);
-      adresseSetzen();
-      var b = wurzel.querySelector('.g-sprachen button[lang="' + code + '"]');
-      if (b) b.focus({ preventScroll: true });
-    });
-  }
-  // Spricht der Browser eine unserer Sprachen, bieten wir sie an, statt einfach umzuschalten
-  function anbieten() {
-    if (sprache !== 'de' || warten()) return;
-    var liste = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-    var code = null;
-    for (var x = 0; x < liste.length; x++) {
-      var c = String(liste[x]).slice(0, 2).toLowerCase();
-      if (c === 'de') return;
-      if (codes.indexOf(c) !== -1) { code = c; break; }
-    }
-    if (!code) return;
-    laden(code, function () {
-      if (sprache !== 'de') return;
-      var L = A.texte[code];
-      var S = A.sprachen.filter(function (s) { return s.code === code; })[0];
-      var b = el('button', { type: 'button', class: 'g-angebot', lang: code, dir: S.rtl ? 'rtl' : 'ltr' }, [
-        el('span', { text: L.angebot }), el('b', { html: '<span>' + S.name + '</span>' + SVG.vor })
-      ]);
-      b.addEventListener('click', function () { wechseln(code); });
-      var sp = wurzel.querySelector('.g-sprachen');
-      if (sp) sp.parentNode.insertBefore(b, sp.nextSibling);
-    });
-  }
-
   function adresseSetzen() {
     var q = [];
-    if (sprache !== 'de') q.push('sprache=' + sprache);
     if (testHeute) q.push('heute=' + testHeute);
     if (vorschau) q.push('vorschau');
     var url = location.pathname + (q.length ? '?' + q.join('&') : '') + (aktuell > 0 ? '#schritt-' + (aktuell + 1) : '');
@@ -178,8 +116,6 @@
     if (vorschauBild) { stoppen(vorschauBild); vorschauBild = null; }
     if (beobachter) { beobachter.disconnect(); beobachter = null; }
     wurzel.textContent = '';
-    wurzel.setAttribute('lang', sprache);
-    wurzel.setAttribute('dir', istRtl() ? 'rtl' : 'ltr');
     document.title = T.seitentitel + ' · Kita-Stadtelternrat Soltau';
     schritte = [];
     segmente = [];
@@ -219,17 +155,6 @@
     var held = el('section', { class: 'g-held g-' + l.art });
     var raster = el('div', { class: 'huelle g-held-raster' });
     var text = el('div', { class: 'g-held-text' });
-
-    if (!warten()) {
-      var sp = el('div', { class: 'g-sprachen', role: 'group', 'aria-label': T.sprache }, [el('span', { class: 'g-welt', html: SVG.welt })]);
-      A.sprachen.forEach(function (s) {
-        var b = el('button', { type: 'button', lang: s.code, dir: s.rtl ? 'rtl' : 'ltr', 'aria-pressed': s.code === sprache ? 'true' : 'false', text: s.name });
-        b.addEventListener('click', function () { wechseln(s.code); });
-        sp.appendChild(b);
-      });
-      text.appendChild(sp);
-      if (T.hinweisUebersetzung) text.appendChild(el('p', { class: 'g-uebersetzt', text: T.hinweisUebersetzung }));
-    }
 
     text.appendChild(el('p', { class: 'dachzeile einblenden', style: '--d:.05s' }, [el('i'), T.dach]));
     var W = warten() ? T.warten : null;
@@ -398,7 +323,7 @@
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
       sx = null;
       if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-      if ((dx < 0) !== istRtl()) weiter(true); else zurueck();
+      if (dx < 0) weiter(true); else zurueck();
     }, { passive: true });
 
     knopfZurueck = el('button', { type: 'button', class: 'knopf', html: SVG.zurueck + '<span>' + T.knopf.zurueck + '</span>' });
@@ -484,7 +409,6 @@
   function bauHinweis() {
     var h = el('section', { class: 'huelle g-fusshinweis' });
     h.appendChild(el('p', { text: T.hinweisStadt }));
-    if (T.hinweisUebersetzung) h.appendChild(el('p', { text: T.hinweisUebersetzung }));
     return h;
   }
 
@@ -701,7 +625,7 @@
   // ── Nachgebautes Formular: ein Zeiger füllt Feld für Feld aus ──
   function bildFormular(a, teil, titel, felder, letzterPunkt) {
     var k = el('div', { class: 'g-fenster' });
-    k.appendChild(el('div', { class: 'g-fenster-kopf' }, [el('i'), el('i'), el('i'), el('span', { class: 'g-beispiel', lang: sprache, dir: 'auto', text: T.beispiel })]));
+    k.appendChild(el('div', { class: 'g-fenster-kopf' }, [el('i'), el('i'), el('i'), el('span', { class: 'g-beispiel', text: T.beispiel })]));
     var innen = el('div', { class: 'g-fenster-innen' });
     innen.appendChild(el('div', { class: 'g-teil' }, [el('b', { text: teil }), el('span', { text: titel })]));
     felder.forEach(function (fd, x) {
@@ -832,7 +756,7 @@
 
   function feldBauen(fd, nachOben) {
     var e = el('div', { class: 'g-feld g-feld-' + fd.art + (fd.verdeckt ? ' verdeckt' : '') + (nachOben ? ' nach-oben' : '') });
-    var notiz = fd.notiz ? el('span', { class: 'g-notiz', lang: sprache, dir: 'auto' }, [el('b', { text: String(fd.nr) }), el('span', { text: fd.notiz })]) : null;
+    var notiz = fd.notiz ? el('span', { class: 'g-notiz' }, [el('b', { text: String(fd.nr) }), el('span', { text: fd.notiz })]) : null;
     if (fd.art !== 'knopf') e.appendChild(el('div', { class: 'g-feld-kopf' }, [el('span', { class: fd.art === 'gruppe' ? 'g-gruppe-titel' : 'g-feld-label', text: fd.label }), notiz]));
     var wert;
     if (fd.art === 'wahl' || fd.art === 'haken') {
@@ -949,23 +873,12 @@
     if (!teil) return;
     var r = teil.getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) return;
-    var vor = (e.key === 'ArrowRight') !== istRtl();
-    if (vor) weiter(true); else zurueck();
+    if (e.key === 'ArrowRight') weiter(true); else zurueck();
   });
 
   // ── Los ──
-  var wunsch = such.get('sprache');
   var m = /^#schritt-(\d+)$/.exec(location.hash);
   if (m) aktuell = Math.max(0, Math.min(T.schritte.length - 1, +m[1] - 1));
-  function los() {
-    bauen();
-    if (m && leiste && wurzel.contains(leiste)) setTimeout(function () { leiste.scrollIntoView({ block: 'start' }); }, 60);
-    anbieten();
-  }
-  // Die Ankündigung gibt es nur auf Deutsch
-  if (wunsch && wunsch !== 'de' && codes.indexOf(wunsch) !== -1 && !warten()) {
-    laden(wunsch, function () { sprache = wunsch; T = A.texte[wunsch]; los(); }, los);
-  } else {
-    los();
-  }
+  bauen();
+  if (m && leiste && wurzel.contains(leiste)) setTimeout(function () { leiste.scrollIntoView({ block: 'start' }); }, 60);
 })();

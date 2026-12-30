@@ -1,25 +1,6 @@
 /* Kita-Anmeldung zum Durchklicken. Baut auf css/stil.css auf: gleiche Farben, Schriften, Knöpfe. */
 
 .guide { --r: 1; font-family: var(--text); }
-.guide[dir="rtl"] { --r: -1; }
-
-/* Unsere zwei Schriften können kein Türkisch, Kyrillisch oder Arabisch.
-   Dann nehmen wir die Schrift des Geräts, statt Buchstaben aus zwei Schriften zu mischen. */
-.guide:lang(tr), .guide:lang(uk), .guide:lang(ru) {
-  --anzeige: system-ui, -apple-system, "Segoe UI Variable Display", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-  --text: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-}
-.guide:lang(ar) {
-  --anzeige: "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif;
-  --text: "Segoe UI", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif;
-}
-.guide:lang(ar) :is(h1, h2, h3, .dachzeile, .g-zaehler, .g-blatt-kopf, .g-kal-kopf, .g-kal-wt) { letter-spacing: 0; text-transform: none; }
-.guide:lang(ar) .g-titel { line-height: 1.25; }
-.guide:lang(ar) h2 { line-height: 1.3; }
-.guide:lang(ar) .wort { padding-block: .08em .14em; }
-.guide:lang(ar) .g-punkt h3 { line-height: 1.45; }
-.guide:lang(ar) :is(p, li, label) { line-height: 1.8; }
-.guide:lang(tr) :is(h1, h2, h3), .guide:lang(uk) :is(h1, h2, h3), .guide:lang(ru) :is(h1, h2, h3) { letter-spacing: -.02em; }
 
 .g-sofort, .g-sofort *, .g-sofort *::before, .g-sofort *::after { transition: none !important; animation: none !important; }
 
@@ -27,33 +8,7 @@
 .g-held { padding-block: clamp(26px, 4.5vw, 60px) clamp(40px, 6vw, 84px); }
 .g-held-raster { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
 
-.g-sprachen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.g-welt { display: grid; place-items: center; width: 40px; height: 40px; color: var(--leise); }
-.g-welt svg { width: 24px; height: 24px; }
-.g-sprachen button {
-  font: 650 .95rem/1.1 var(--text); padding: 10px 16px; border-radius: 999px; cursor: pointer;
-  border: 2px solid var(--linie); background: var(--karte); color: var(--tinte);
-  transition: border-color .2s, background-color .2s, color .2s, transform .35s var(--feder);
-}
-.g-sprachen button:lang(tr), .g-sprachen button:lang(uk), .g-sprachen button:lang(ru), .g-sprachen button:lang(ar) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
-.g-sprachen button:hover { border-color: var(--tinte); transform: translateY(-2px); }
-.g-sprachen button[aria-pressed="true"] { background: var(--tinte); border-color: var(--tinte); color: var(--papier); }
-.g-uebersetzt { margin-top: 12px; color: var(--leise); font-size: .95rem; max-width: 56ch; }
-
-.g-angebot {
-  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px;
-  padding: 10px 10px 10px 18px; border: 0; border-radius: 18px; cursor: pointer; text-align: start;
-  background: var(--tinte); color: var(--papier); font: 600 1rem/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  animation: g-angebot .8s var(--feder) both;
-}
-.g-angebot[dir="rtl"] { padding: 10px 18px 10px 10px; }
-.g-angebot b { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--gelb); color: var(--auf-farbe); }
-.g-angebot svg { width: 18px; height: 18px; }
-.g-angebot[dir="rtl"] svg { transform: scaleX(-1); }
-@keyframes g-angebot { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
-
-.g-held .dachzeile { margin-top: clamp(30px, 4vw, 46px); --c: var(--gruen); }
-.g-vorher .g-held-text > .dachzeile:first-child { margin-top: 0; }
+.g-held .dachzeile { --c: var(--gruen); }
 .g-titel { font-size: clamp(2.9rem, 7.6vw, 6.6rem); line-height: .95; letter-spacing: -.045em; margin-top: 18px; max-width: 13ch; }
 .g-unter { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.55; color: var(--leise); max-width: 42ch; margin-top: 26px; }
 .g-unter b { color: var(--tinte); }
@@ -116,7 +71,6 @@
   content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c);
   transform: scaleX(0); transform-origin: left center; transition: transform .6s var(--weich);
 }
-.guide[dir="rtl"] .g-segmente button i::after { transform-origin: right center; }
 .g-segmente button.fertig i::after, .g-segmente button.jetzt i::after { transform: none; }
 .g-segmente button.fertig i::after { opacity: .55; }
 .g-segmente button.jetzt i, .g-segmente button:hover i { height: 16px; }
@@ -204,10 +158,6 @@ bdi { font-weight: 700; color: var(--tinte); }
 .g-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
 .g-nav .knopf[disabled] { opacity: .3; cursor: default; pointer-events: none; }
 .knopf:hover svg.g-pfeil-zurueck { transform: translateX(-4px); }
-.guide[dir="rtl"] .g-pfeil { transform: scaleX(-1); }
-.guide[dir="rtl"] .knopf:hover svg.g-pfeil-vor { transform: scaleX(-1) translateX(4px); }
-.guide[dir="rtl"] .knopf:hover svg.g-pfeil-zurueck { transform: scaleX(-1) translateX(-4px); }
-.guide[dir="rtl"] .g-link:hover svg { transform: scaleX(-1) translateX(4px); }
 
 /* Alles auf einer Seite */
 .g-alle .g-schritt + .g-schritt { margin-top: 22px; }
@@ -279,7 +229,6 @@ bdi { font-weight: 700; color: var(--tinte); }
 .g-orbit { position: relative; width: min(100%, 360px); aspect-ratio: 1; }
 .g-ring { position: absolute; inset: 22%; }
 .g-ring svg { width: 100%; height: 100%; rotate: -90deg; overflow: visible; }
-.guide[dir="rtl"] .g-ring svg { transform: scaleX(-1); }
 .g-ring circle { fill: none; stroke-width: 11; }
 .g-ring-grund { stroke: color-mix(in srgb, var(--c) 22%, var(--karte)); }
 .g-ring-voll { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .8s var(--weich); }
@@ -368,10 +317,8 @@ bdi { font-weight: 700; color: var(--tinte); }
 .g-fenster-kopf > i:nth-child(2) { background: #F3D27C; }
 .g-fenster-kopf > i:nth-child(3) { background: #A9CF86; }
 .g-beispiel { margin-inline-start: auto; font: 700 .78em/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--leise); }
-.g-beispiel:lang(ar) { letter-spacing: 0; }
 .g-fenster-innen { display: grid; gap: 1.05em; padding: 1.2em 1.3em 1.5em; }
 .g-teil { display: flex; align-items: center; gap: .7em; font: 800 1.15em/1.1 var(--anzeige); letter-spacing: -.01em; padding-bottom: .2em; }
-.guide:lang(tr) .g-teil, .guide:lang(uk) .g-teil, .guide:lang(ru) .g-teil, .guide:lang(ar) .g-teil { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
 .g-teil b { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: .6em; background: var(--c); color: var(--auf-farbe); font-size: .9em; }
 
 .g-feld { position: relative; transition: opacity .45s var(--weich), transform .55s var(--weich); }
@@ -385,7 +332,6 @@ bdi { font-weight: 700; color: var(--tinte); }
   font: 700 .8em/1.25 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   opacity: 0; transform: scale(.5); transform-origin: right center; transition: opacity .3s, transform .55s var(--feder);
 }
-.g-notiz[dir="rtl"], .g-notiz:lang(ar) { padding: .22em .22em .22em .75em; }
 .g-notiz b { flex: none; display: grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; background: var(--c); color: var(--auf-farbe); font-size: .92em; }
 .g-notiz.da { opacity: 1; transform: none; }
 
@@ -549,8 +495,6 @@ bdi { font-weight: 700; color: var(--tinte); }
 }
 @media (max-width: 560px) {
   .g-titel { font-size: clamp(2.6rem, 12vw, 3.4rem); }
-  .g-sprachen button { padding: 9px 13px; font-size: .9rem; }
-  .g-welt { display: none; }
   .g-schritt { padding: 20px 16px 22px; border-radius: 26px; }
   .g-buehne { padding: 16px 10px; border-radius: 22px; }
   .g-punkt { padding: 14px; gap: 12px; }
@@ -573,7 +517,7 @@ bdi { font-weight: 700; color: var(--tinte); }
 }
 
 @media print {
-  .kopf, .fuss, .g-sprachen, .g-angebot, .g-leiste, .g-nav, .g-nochmal, .g-blatt-buehne, .g-held .knoepfe { display: none !important; }
+  .kopf, .fuss, .g-leiste, .g-nav, .g-nochmal, .g-blatt-buehne, .g-held .knoepfe { display: none !important; }
   .g-schritt[hidden] { display: grid !important; }
   .g-schritt { box-shadow: none; border: 1px solid var(--linie); break-inside: avoid; margin-top: 16px; }
   .g-bild { position: static; }
